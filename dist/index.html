@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Bản đề xuất thiết kế độc lập cho Designer Coffee — kiến trúc thanh dọc, chuyển cảnh mảng sắc độ linh hoạt, hệ thống khối pixel thương hiệu, 7 dòng hạt Fair Farm Gia Lai, trải nghiệm workshop tương tác và bản đồ toàn màn hình.">
+  <title>Designer Coffee — Fair Farm Specialty Coffee (Bản đề xuất độc lập)</title>
+  <link rel="icon" href="assets/brand-logo-red.png">
+  <link rel="stylesheet" href="styles.css?v=20261220d">
+</head>
+<body class="is-loading">
+  <script src="init.js?v=20261220d"></script>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Chuyển đến nội dung chính</a>
+
+  <!-- Global 4-Shade Chromatic Transition Curtain (Navigation / Scene Shifts) -->
+  <div class="scene-wipe" id="scene-wipe" aria-hidden="true">
+    <span class="sw-band b1"></span>
+    <span class="sw-band b2"></span>
+    <span class="sw-band b3"></span>
+    <span class="sw-band b4"></span>
+  </div>
+
+  <!-- Magnetic Interactive Cursor Follower UI (Desktop Fine Pointer Only) -->
+  <div class="cursor-ui" id="cursor-ui" aria-hidden="true">
+    <span class="cursor-px" aria-hidden="true"><span></span><span></span></span>
+    <span class="cursor-text" id="cursor-text">HOVER ME</span>
+  </div>
+
+  <!-- Tactile Clipboard Feedback Toast -->
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================
+       PRELOADER — PURE SOLID-FILL ARCHITECTURAL CURTAIN (00% -> 100%)
+       ========================================================= -->
+  <div class="das-loader" id="das-loader" aria-label="Màn mở đầu Designer Coffee">
+    <div class="loader-rail" aria-hidden="true">
+      <img class="loader-rail-logo" src="assets/brand-logo-rail.png" alt="">
+      <div class="loader-fill-track">
+        <div class="loader-solid-fill" id="loader-hatch-fill"></div>
+      </div>
+    </div>
+
+    <div class="loader-stage">
+      <div class="loader-shapes" aria-hidden="true"></div>
+      <div class="loader-top-bar">
+        <span>DESIGNER COFFEE · FAIR FARM VIETNAM · 788 MASL</span>
+        <button class="loader-skip" type="button" id="loader-skip">SKIP</button>
+      </div>
+      <div class="loader-bottom">
+        <p class="loader-title">Fair Farm Vietnam</p>
+        <span class="loader-pct" id="loader-pct">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PERSISTENT LEFT ARCHITECTURAL RAIL (BRAND RED #cb2026)
+       Official Logo + Seamless Scroll Fill + Obsidian Social Dock
+       ========================================================= -->
+  <aside class="left-rail" aria-label="Thanh thương hiệu và chỉ báo cuộn">
+    <a class="rail-top" href="#top" aria-label="Về đầu trang Designer Coffee" data-cursor-label="VỀ ĐẦU TRANG ↑" data-cursor-tone="dark">
+      <img class="rail-logo-mark" src="assets/brand-logo-rail.png" alt="Logo Designer Coffee">
+      <span class="rail-wordmark">DESIGNER COFFEE</span>
+    </a>
+
+    <div class="rail-gauge">
+      <div class="rail-gauge-fill" id="rail-gauge-fill" aria-hidden="true"></div>
+      <nav class="rail-waypoints" aria-label="Điểm neo 6 chương">
+        <a class="rail-wp is-active" href="#top" data-wp="top" aria-label="01 · Mở đầu">
+          <span class="rail-wp-tip" data-i18n="wp_1">01 · Mở đầu</span>
+        </a>
+        <a class="rail-wp" href="#manifesto" data-wp="manifesto" aria-label="02 · Tuyên ngôn">
+          <span class="rail-wp-tip" data-i18n="wp_2">02 · Tuyên ngôn</span>
+        </a>
+        <a class="rail-wp" href="#coffees" data-wp="coffees" aria-label="03 · 7 Dòng hạt">
+          <span class="rail-wp-tip" data-i18n="wp_3">03 · 7 Dòng hạt</span>
+        </a>
+        <a class="rail-wp" href="#gallery" data-wp="gallery" aria-label="04 · Kho ảnh">
+          <span class="rail-wp-tip" data-i18n="wp_4">04 · Kho ảnh</span>
+        </a>
+        <a class="rail-wp" href="#workshops" data-wp="workshops" aria-label="05 · Workshop">
+          <span class="rail-wp-tip" data-i18n="wp_5">05 · Workshop</span>
+        </a>
+        <a class="rail-wp" href="#visit" data-wp="visit" aria-label="06 · Sài Gòn & Bản đồ">
+          <span class="rail-wp-tip" data-i18n="wp_6">06 · Bản đồ</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="rail-bottom">
+      <div class="rail-socials">
+        <a class="rail-soc-link" href="https://www.facebook.com/designercoffee.lover/" target="_blank" rel="noopener" aria-label="Facebook Designer Coffee" data-cursor-label="FACEBOOK ↗" data-cursor-tone="light">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V5h-3c-2.76 0-5 2.24-5 5v2H6v4h3v8h4v-8h3.2l.8-4H13v-2c0-.55.45-1 1-1z"/></svg>
+        </a>
+        <a class="rail-soc-link" href="https://www.instagram.com/designercoffee.lover/" target="_blank" rel="noopener" aria-label="Instagram Designer Coffee" data-cursor-label="INSTAGRAM ↗" data-cursor-tone="light">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="rail-soc-link" href="#visit" aria-label="Bản đồ Saigon Café" data-cursor-label="XEM BẢN ĐỒ ↓" data-cursor-tone="light">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       FLOATING TOP BAR + BOLD MENU BUTTON
+       ========================================================= -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-meta">
+      <span class="tb-tag">
+        <span class="tb-dot" aria-hidden="true"></span>
+        <span class="tb-brand-mobile">DESIGNER COFFEE</span>
+        <span class="tb-hide-sm" data-i18n="tb_tagline">Cà phê đặc sản Fair Farm — Gia Lai &amp; Sài Gòn</span>
+      </span>
+      <span class="tb-tag tb-hide-sm">
+        <span class="tb-dot" aria-hidden="true"></span>
+        <span class="tb-clock">HCM · <span id="saigon-clock">--:--:--</span></span>
+      </span>
+    </div>
+
+    <div class="topbar-right">
+      <div class="tb-lang" role="group" aria-label="Ngôn ngữ">
+        <button class="tb-util lang-btn" type="button" data-lang="vi" aria-pressed="true">VI</button>
+        <button class="tb-util lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="bold-nav" data-cursor-label="PRESS ME" data-cursor-tone="red">
+        <span id="menu-btn-text">MENU</span>
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       FULLSCREEN BOLD-NAV TILE DRAWER
+       ========================================================= -->
+  <nav class="bold-nav" id="bold-nav" aria-label="Điều hướng toàn màn hình" aria-hidden="true">
+    <div class="bnav-main">
+      <div class="bnav-list">
+        <a class="bnav-row" href="#manifesto" data-scene-link data-preview-img="assets/gallery/farm-247.jpg" data-preview-title="Fair Farm Gia Lai · 788 MASL">
+          <span class="bnav-num">01</span>
+          <span class="bnav-label" data-i18n="nav_story">Tuyên ngôn Fair Farm</span>
+          <span class="bnav-meta">788 MASL</span>
+        </a>
+        <a class="bnav-row" href="#coffees" data-scene-link data-preview-img="assets/gallery/photo-liberica.jpg" data-preview-title="Liberica 99 · 84.04 PTS (Top 8 SEA)">
+          <span class="bnav-num is-ochre">02</span>
+          <span class="bnav-label" data-i18n="nav_coffees">Bảy dòng hạt hiện có</span>
+          <span class="bnav-meta">01 — 07</span>
+        </a>
+        <a class="bnav-row" href="#gallery" data-scene-link data-preview-img="assets/farm-145.jpg" data-preview-title="Bảng ghim ký ức 788m & Dải phim đối chiều">
+          <span class="bnav-num is-leaf">03</span>
+          <span class="bnav-label" data-i18n="nav_gallery">Kho ảnh nông trại &amp; quán</span>
+          <span class="bnav-meta">14 FRAMES</span>
+        </a>
+        <a class="bnav-row" href="#workshops" data-scene-link data-preview-img="assets/cupping.jpg" data-preview-title="4 Buổi thử nếm & Pha phin trực tiếp">
+          <span class="bnav-num is-apricot">04</span>
+          <span class="bnav-label" data-i18n="nav_workshops">Bốn buổi trải nghiệm</span>
+          <span class="bnav-meta">SAIGON / GIA LAI</span>
+        </a>
+        <a class="bnav-row" href="#visit" data-scene-link data-preview-img="assets/cafe-1.jpg" data-preview-title="125A Nguyễn Đình Chiểu, TP. Hồ Chí Minh">
+          <span class="bnav-num is-cream">05</span>
+          <span class="bnav-label" data-i18n="nav_visit">Saigon Café &amp; Bản đồ</span>
+          <span class="bnav-meta">125A NĐC</span>
+        </a>
+      </div>
+
+      <div class="bnav-actions">
+        <button type="button" id="bnav-replay" data-i18n="replay_intro">Xem lại Intro mở đầu</button>
+      </div>
+    </div>
+
+    <div class="bnav-aside">
+      <div class="bnav-preview">
+        <div class="bnav-preview-media" id="bnav-preview-media">
+          <img id="bnav-preview-img" src="assets/gallery/photo-liberica.jpg" alt="Liberica 99 đạt 84.04 điểm">
+          <div class="wipe-layer" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="bnav-preview-cap">
+          <span id="bnav-preview-title">Liberica 99 · 84.04 PTS (Top 8 SEA)</span>
+          <button class="bnav-quick-spec" type="button" data-open="liberica-99" data-i18n="open_top_lot">Mở hồ sơ 01 ↗</button>
+        </div>
+      </div>
+
+      <div class="bnav-info">
+        <div><strong>Saigon Café:</strong> 125A Nguyễn Đình Chiểu, Xuân Hòa, TP. Hồ Chí Minh</div>
+        <div><strong>Fair Farm:</strong> Fair Farm Vietnam, Gao / Ia Grai, Gia Lai</div>
+        <div><strong>Hotline:</strong> +84 77 995 0810 · <strong>Email:</strong> work@lopcreative.com</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MAIN PAGE CONTENT (OFFSET RIGHT OF PERSISTENT LEFT RAIL)
+       ========================================================= -->
+  <div class="page-shell">
+    <main id="main">
+      <!-- =======================================================
+           CHAPTER 01 — BRAND-RED HERO + CHROMATIC WIPE CHAMBER + PURE PHOTO STAGE
+           ======================================================= -->
+      <section class="das-hero" id="top" data-topbar="red">
+        <div class="hero-monument">
+          <h1 class="hero-display">
+            <span class="hero-line-mask"><span class="hero-line-inner" data-i18n="hero_l1">Design for Lover,</span></span>
+            <span class="hero-line-mask"><span class="hero-line-inner is-ink" data-i18n="hero_l2">wildly loved.</span></span>
+          </h1>
+          <div class="hero-emblem">
+            <div class="hero-emblem-meta">
+              <strong>FAIR FARM VIETNAM</strong><br>
+              IA GRAI, GIA LAI · 788 MASL<br>
+              125A NGUYỄN ĐÌNH CHIỂU · SAIGON
+            </div>
+            <div class="hero-emblem-badge">
+              <img src="assets/brand-logo-inverted.png" alt="Logo Designer Coffee">
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-split">
+          <!-- Left: Chromatic-Wipe Specimen Chamber with 4 Functional Specimen Step Selectors -->
+          <div class="hero-chamber" id="hero-chamber" data-cursor-label="PRESS ME · ĐỔI MẪU" data-cursor-tone="light">
+            <button class="specimen-plate" id="hero-specimen-btn" type="button" data-open="liberica-99" data-cursor-label="PRESS ME · XEM HỒ SƠ ↗" data-cursor-tone="red">
+              <div class="specimen-plate-sheen" aria-hidden="true"></div>
+              <div class="specimen-plate-media" id="hero-specimen-media">
+                <img id="hero-spec-img" src="assets/gallery/photo-liberica.jpg" alt="Liberica 99 đạt 84.04 điểm Top 8 SEA 2025">
+                <div class="wipe-layer" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="specimen-plate-cap">
+                <strong id="hero-spec-name">LIBERICA 99</strong>
+                <span id="hero-spec-meta">84.04 PTS · TOP 8 SEA</span>
+              </div>
+            </button>
+
+            <!-- Functional 4-lot selector (1 square = 1 flagship lot) -->
+            <div class="step-selector is-chamber" id="hero-spec-steps" role="tablist" aria-label="Chọn mẫu hạt tiêu biểu">
+              <button class="step-sq is-active" type="button" role="tab" aria-selected="true" aria-label="Liberica 99" data-spec-idx="0"></button>
+              <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Drama" data-spec-idx="1"></button>
+              <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Honey Q" data-spec-idx="2"></button>
+              <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Designer Mixed" data-spec-idx="3"></button>
+            </div>
+          </div>
+
+          <!-- Right: Pure Full-Width Obsidian Showreel Stage -->
+          <div class="hero-bento">
+            <div class="bento-top">
+              <div class="bento-reel-frame" id="bento-reel-frame" data-cursor-label="PRESS ME · ẢNH TIẾP ↗" data-cursor-tone="red">
+                <img class="is-active" src="assets/farm-253.jpg" alt="Đồi cà phê điện gió Fair Farm Gia Lai">
+                <img src="assets/gallery/farm-122-portrait.jpg" alt="Trái cà phê chín đỏ tuyển chọn">
+                <img src="assets/farm-145.jpg" alt="Giàn phơi cà phê nắng chiều">
+                <img src="assets/cupping.jpg" alt="Bàn thử nếm cupping tại Sài Gòn">
+                <img src="assets/cafe-1.jpg" alt="Không gian quán 125A Nguyễn Đình Chiểu">
+                <img src="assets/gallery/ed-26.jpg" alt="Hạt cà phê thóc phơi giàn">
+                <div class="wipe-layer" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              </div>
+            </div>
+
+            <div class="bento-mid">
+              <div class="brand-swatches" aria-label="5 sắc độ hành trình từ nông trại tới tách cà phê" title="Từ lá xanh 788m → phơi mật ong → trái chín đỏ → rang specialty → tách kem">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="bento-origin">PRODUCE SPECIALTY VIETNAMESE COFFEE</span>
+            </div>
+
+            <div class="bento-bottom">
+              <p class="bento-statement" data-i18n="hero_bento">
+                Cà phê đặc sản nguyên bản từ đất đỏ Gia Lai, thiết kế tinh giản &amp; chân thật.
+              </p>
+              <!-- Functional 6-frame step switcher (1 square = 1 reel frame, zero text clutter) -->
+              <div class="step-selector is-reel" id="bento-reel-steps" role="tablist" aria-label="Chọn khung ảnh nông trại và quán">
+                <button class="step-sq is-active" type="button" role="tab" aria-selected="true" aria-label="Khung ảnh 1" data-reel-idx="0"></button>
+                <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Khung ảnh 2" data-reel-idx="1"></button>
+                <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Khung ảnh 3" data-reel-idx="2"></button>
+                <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Khung ảnh 4" data-reel-idx="3"></button>
+                <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Khung ảnh 5" data-reel-idx="4"></button>
+                <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Khung ảnh 6" data-reel-idx="5"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           CHAPTER 02 — TOP-DOWN SCROLL-REVEAL MANIFESTO + BOTTOM-ALIGNED MONOLITHS
+           ======================================================= -->
+      <section class="manifesto-section" id="manifesto" data-topbar="dark">
+        <div class="inner">
+          <div class="manifesto-top-row">
+            <div class="manifesto-tag">FAIR FARM · 788 MASL</div>
+          </div>
+
+          <p class="manifesto-text" id="manifesto-text" data-i18n="manifesto">
+            © Designer Coffee canh tác bền vững cùng nông dân tại Fair Farm Gia Lai, rang Fine Robusta và Liberica nguyên bản rồi rót từng tách tại 125A Nguyễn Đình Chiểu, TP. Hồ Chí Minh.
+          </p>
+
+          <!-- Bottom-Aligned Asymmetric Architectural Monoliths -->
+          <div class="grid-12 pillars-row">
+            <article class="pillar-monolith is-red" data-cursor-label="FAIR FARM · 788M" data-cursor-tone="dark">
+              <div class="pm-head">
+                <span class="pm-giant-num" aria-hidden="true">01</span>
+              </div>
+              <div class="pm-copy">
+                <h2 class="pillar-title" data-i18n="p1_t">Tôn trọng đất và người nông dân, vượt lên tem chứng nhận</h2>
+                <p class="pillar-body" data-i18n="p1_d">
+                  Thay vì chạy theo những chiếc tem chứng nhận bên thứ ba đắt đỏ, mô hình Fair Farm để giá trị công bằng ở lại trực tiếp với vùng trồng tại độ cao 788 masl.
+                </p>
+              </div>
+              <div class="pm-photo-strip">
+                <img src="assets/gallery/farm-262.jpg" alt="Đất đỏ và mầm cà phê Fair Farm Gia Lai" loading="lazy">
+              </div>
+            </article>
+
+            <article class="pillar-monolith is-cream" data-cursor-label="ĐIỂM CHẤM THỰC" data-cursor-tone="red">
+              <div class="pm-head">
+                <span class="pm-giant-num" aria-hidden="true">02</span>
+              </div>
+              <div class="pm-copy">
+                <h2 class="pillar-title" data-i18n="p2_t">Minh bạch từng mẻ sơ chế từ 99% trái chín đến điểm chấm thực</h2>
+                <p class="pillar-body" data-i18n="p2_d">
+                  Mỗi dòng hạt được kiểm soát trực tiếp từ vườn tới bàn thử nếm tại Sài Gòn, không giấu sau ngôn từ tiếp thị.
+                </p>
+              </div>
+              <div class="pm-score-tiles" aria-label="Điểm chấm công khai của các dòng hạt">
+                <button class="pm-score" type="button" data-open="liberica-99" data-cursor-label="PRESS ME ↗" data-cursor-tone="red">
+                  <strong>84.04</strong>
+                  <span>LIBERICA 99</span>
+                </button>
+                <button class="pm-score" type="button" data-open="drama" data-cursor-label="PRESS ME ↗" data-cursor-tone="red">
+                  <strong>83.68</strong>
+                  <span>DRAMA</span>
+                </button>
+                <button class="pm-score" type="button" data-open="honey-q" data-cursor-label="PRESS ME ↗" data-cursor-tone="red">
+                  <strong>81.7</strong>
+                  <span>HONEY Q</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           CHAPTER 03 — EDITORIAL GALLERY SPECIMEN DECK (01 -> 07)
+           ======================================================= -->
+      <section class="hdeck-shell" id="coffees" data-topbar="light">
+        <div class="hdeck-stage" id="hdeck-stage" data-cursor-label="CUỘN XEM 7 HẠT ↔" data-cursor-tone="dark">
+          <div class="inner">
+            <div class="grid-12 hdeck-head">
+              <h2 class="hdeck-h2" data-i18n="shop_title">Bảy dòng hạt hiện có</h2>
+              <div class="hdeck-meta">
+                <div class="hdeck-hud-wrap">
+                  <!-- Direct-Jump 7-Lot Interactive Buttons (1 square = jump directly to that coffee lot!) -->
+                  <div class="deck-lot-steps" id="deck-lot-steps" role="group" aria-label="Nhảy nhanh tới từng dòng hạt">
+                    <button class="lot-step-btn is-current" type="button" data-lot-idx="0" aria-label="01 · Liberica 99" title="01 · Liberica 99"></button>
+                    <button class="lot-step-btn" type="button" data-lot-idx="1" aria-label="02 · Drama" title="02 · Drama"></button>
+                    <button class="lot-step-btn" type="button" data-lot-idx="2" aria-label="03 · Honey Q" title="03 · Honey Q"></button>
+                    <button class="lot-step-btn" type="button" data-lot-idx="3" aria-label="04 · Press Me" title="04 · Press Me"></button>
+                    <button class="lot-step-btn" type="button" data-lot-idx="4" aria-label="05 · Little Tornado" title="05 · Little Tornado"></button>
+                    <button class="lot-step-btn" type="button" data-lot-idx="5" aria-label="06 · Designer Mixed" title="06 · Designer Mixed"></button>
+                    <button class="lot-step-btn" type="button" data-lot-idx="6" aria-label="07 · My Dad's Coffee" title="07 · My Dad's Coffee"></button>
+                  </div>
+                  <div class="hdeck-hud" aria-live="polite">
+                    <span class="hdeck-odo" aria-hidden="true">
+                      <span class="hdeck-odo-track" id="hdeck-odo-track">
+                        <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span>
+                      </span>
+                    </span>
+                    <span class="sr-only" id="hdeck-cur">01</span>
+                    <span class="hdeck-tot">/ 07</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hdeck-viewport">
+            <div class="hdeck-track" id="hdeck-track">
+              <!-- 01 -->
+              <article class="bean-card">
+                <button class="bean-card-hit" type="button" data-open="liberica-99" aria-label="Mở hồ sơ LIBERICA 99" data-cursor-label="PRESS ME · HỒ SƠ 01 ↗" data-cursor-tone="red">
+                  <div class="bean-card-media">
+                    <img class="img-dish" src="assets/gallery/photo-liberica.jpg" alt="Đĩa hạt LIBERICA 99">
+                    <img class="img-bag" src="assets/prod-liberica-99.png" alt="Bao bì LIBERICA 99">
+                  </div>
+                  <div class="bean-card-body">
+                    <div class="bean-card-top">
+                      <span class="bean-card-idx">01 · GIA LAI</span>
+                      <span class="bean-card-price">270.000₫</span>
+                    </div>
+                    <div class="bean-card-title-row">
+                      <h3 class="bean-card-name">LIBERICA 99</h3>
+                      <span class="bean-card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <p class="bean-card-sub" data-i18n="s_lib">Natural Wet Anaerobic · 84.04 điểm (Top 8 SEA 2025)</p>
+                  </div>
+                </button>
+              </article>
+
+              <!-- 02 -->
+              <article class="bean-card">
+                <button class="bean-card-hit" type="button" data-open="drama" aria-label="Mở hồ sơ DRAMA" data-cursor-label="PRESS ME · HỒ SƠ 02 ↗" data-cursor-tone="red">
+                  <div class="bean-card-media">
+                    <img class="img-dish" src="assets/gallery/photo-drama.jpg" alt="Đĩa hạt DRAMA">
+                    <img class="img-bag" src="assets/prod-drama.png" alt="Bao bì DRAMA">
+                  </div>
+                  <div class="bean-card-body">
+                    <div class="bean-card-top">
+                      <span class="bean-card-idx">02 · FAIR FARM</span>
+                      <span class="bean-card-price">270.000₫</span>
+                    </div>
+                    <div class="bean-card-title-row">
+                      <h3 class="bean-card-name">DRAMA</h3>
+                      <span class="bean-card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <p class="bean-card-sub" data-i18n="s_drama">Natural Wet Anaerobic · 83.68 điểm · 788 masl</p>
+                  </div>
+                </button>
+              </article>
+
+              <!-- 03 -->
+              <article class="bean-card">
+                <button class="bean-card-hit" type="button" data-open="honey-q" aria-label="Mở hồ sơ HONEY Q" data-cursor-label="PRESS ME · HỒ SƠ 03 ↗" data-cursor-tone="red">
+                  <div class="bean-card-media">
+                    <img class="img-dish" src="assets/gallery/photo-honeyq.jpg" alt="Đĩa hạt HONEY Q">
+                    <img class="img-bag" src="assets/prod-honey-q.png" alt="Bao bì HONEY Q">
+                  </div>
+                  <div class="bean-card-body">
+                    <div class="bean-card-top">
+                      <span class="bean-card-idx">03 · 99% CHÍN</span>
+                      <span class="bean-card-price">212.000₫</span>
+                    </div>
+                    <div class="bean-card-title-row">
+                      <h3 class="bean-card-name">HONEY Q</h3>
+                      <span class="bean-card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <p class="bean-card-sub" data-i18n="s_honeyq">Honey Wet Anaerobic · 81.7 điểm · 99% trái chín</p>
+                  </div>
+                </button>
+              </article>
+
+              <!-- 04 -->
+              <article class="bean-card">
+                <button class="bean-card-hit" type="button" data-open="press-me" aria-label="Mở hồ sơ PRESS ME" data-cursor-label="PRESS ME · HỒ SƠ 04 ↗" data-cursor-tone="red">
+                  <div class="bean-card-media">
+                    <img class="img-dish" src="assets/prod-press-me.png" alt="Bao bì PRESS ME">
+                    <img class="img-bag" src="assets/gallery/ed-14.jpg" alt="Hạt nhân xanh sơ chế PRESS ME">
+                  </div>
+                  <div class="bean-card-body">
+                    <div class="bean-card-top">
+                      <span class="bean-card-idx">04 · PRE-ORDER</span>
+                      <span class="bean-card-price">188.000₫</span>
+                    </div>
+                    <div class="bean-card-title-row">
+                      <h3 class="bean-card-name">PRESS ME</h3>
+                      <span class="bean-card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <p class="bean-card-sub" data-i18n="s_press">Yellow Honey nén khí · Đặt trước (139gr)</p>
+                  </div>
+                </button>
+              </article>
+
+              <!-- 05 -->
+              <article class="bean-card">
+                <button class="bean-card-hit" type="button" data-open="little-tornado" aria-label="Mở hồ sơ LITTLE TORNADO" data-cursor-label="PRESS ME · HỒ SƠ 05 ↗" data-cursor-tone="red">
+                  <div class="bean-card-media">
+                    <img class="img-dish" src="assets/prod-little-tornado.png" alt="Bao bì LITTLE TORNADO">
+                    <img class="img-bag" src="assets/gallery/ed-03.jpg" alt="Cà phê rang LITTLE TORNADO">
+                  </div>
+                  <div class="bean-card-body">
+                    <div class="bean-card-top">
+                      <span class="bean-card-idx">05 · RED HONEY</span>
+                      <span class="bean-card-price">188.000₫</span>
+                    </div>
+                    <div class="bean-card-title-row">
+                      <h3 class="bean-card-name">LITTLE TORNADO</h3>
+                      <span class="bean-card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <p class="bean-card-sub" data-i18n="s_tornado">Red Honey lên men kép · Fine Robusta</p>
+                  </div>
+                </button>
+              </article>
+
+              <!-- 06 -->
+              <article class="bean-card">
+                <button class="bean-card-hit" type="button" data-open="designer-mixed" aria-label="Mở hồ sơ DESIGNER MIXED" data-cursor-label="PRESS ME · HỒ SƠ 06 ↗" data-cursor-tone="red">
+                  <div class="bean-card-media">
+                    <img class="img-dish" src="assets/gallery/photo-designermix.jpg" alt="Đĩa hạt DESIGNER MIXED">
+                    <img class="img-bag" src="assets/prod-designer-mixed.png" alt="Bao bì DESIGNER MIXED">
+                  </div>
+                  <div class="bean-card-body">
+                    <div class="bean-card-top">
+                      <span class="bean-card-idx">06 · SIGNATURE</span>
+                      <span class="bean-card-price">270.000₫</span>
+                    </div>
+                    <div class="bean-card-title-row">
+                      <h3 class="bean-card-name">DESIGNER MIXED</h3>
+                      <span class="bean-card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <p class="bean-card-sub" data-i18n="s_mixed">Phối trộn Robusta, Arabica và Liberica</p>
+                  </div>
+                </button>
+              </article>
+
+              <!-- 07 -->
+              <article class="bean-card">
+                <button class="bean-card-hit" type="button" data-open="my-dads-coffee" aria-label="Mở hồ sơ MY DAD'S COFFEE" data-cursor-label="PRESS ME · HỒ SƠ 07 ↗" data-cursor-tone="red">
+                  <div class="bean-card-media">
+                    <img class="img-dish" src="assets/gallery/photo-mydad.jpg" alt="Đĩa hạt MY DAD'S COFFEE">
+                    <img class="img-bag" src="assets/prod-my-dads-coffee.png" alt="Bao bì MY DAD'S COFFEE">
+                  </div>
+                  <div class="bean-card-body">
+                    <div class="bean-card-top">
+                      <span class="bean-card-idx">07 · ĐẮK LẮK</span>
+                      <span class="bean-card-price">172.800₫</span>
+                    </div>
+                    <div class="bean-card-title-row">
+                      <h3 class="bean-card-name">MY DAD’S COFFEE</h3>
+                      <span class="bean-card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <p class="bean-card-sub" data-i18n="s_dad">Robusta truyền thống · Krông Năng, Đắk Lắk</p>
+                  </div>
+                </button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           CHAPTER 04 — OPPOSING VERTICAL-SCROLL DRIFT PHOTO GALLERY
+           ======================================================= -->
+      <section class="gallery-section" id="gallery" data-topbar="dark">
+        <div class="inner">
+          <div class="grid-12 gal-head">
+            <div class="gal-title-col">
+              <h2 class="gal-h2" data-i18n="gal_title">Từ đất đỏ Gia Lai đến bàn đỏ Sài Gòn</h2>
+            </div>
+            <div class="gal-right">
+              <div class="gal-mode-switch" role="group" aria-label="Chế độ xem kho ảnh">
+                <button class="gal-mode-btn" type="button" data-gal-mode="stamps" aria-pressed="true" data-i18n="gmode_stamps" data-cursor-label="PRESS ME · BẢNG GHIM" data-cursor-tone="red">Bảng ghim 788m</button>
+                <button class="gal-mode-btn" type="button" data-gal-mode="film" aria-pressed="false" data-i18n="gmode_film" data-cursor-label="PRESS ME" data-cursor-tone="light">Dải phim đối chiều</button>
+              </div>
+              <p class="gal-lead" id="gal-lead" data-i18n="gal_lead">
+                Bảng ghim ký ức mùa vụ trên giấy địa hình 788m — nhấn từng tấm ảnh để phóng lớn hoặc lọc nhanh theo màu đinh ghim.
+              </p>
+              <div class="gal-filters" role="group" aria-label="Lọc ảnh theo màu đinh ghim">
+                <button class="gal-filter-btn" type="button" data-filter="all" aria-pressed="true"><span data-i18n="f_all">Tất cả</span></button>
+                <button class="gal-filter-btn" type="button" data-filter="farm" aria-pressed="false"><span class="filter-pin-dot is-farm" aria-hidden="true"></span><span data-i18n="f_farm">Nông trại 788m</span></button>
+                <button class="gal-filter-btn" type="button" data-filter="roast" aria-pressed="false"><span class="filter-pin-dot is-roast" aria-hidden="true"></span><span data-i18n="f_roast">Hạt &amp; Sơ chế</span></button>
+                <button class="gal-filter-btn" type="button" data-filter="cafe" aria-pressed="false"><span class="filter-pin-dot is-cafe" aria-hidden="true"></span><span data-i18n="f_cafe">Quán Sài Gòn</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gal-stage-wrap" id="gal-stage-wrap">
+          <div class="wipe-layer" id="gal-mode-wipe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+          <!-- Primary Mode: Pure Editorial Scattered Pinboard UI (Zero Scroll Zoom-In, Airy Chande Topographic Paper + Tilted Prints & 3D Pushpins) -->
+          <div class="stamp-canvas" id="stamp-canvas" data-topbar="light" aria-label="Bảng ghim ký ức Fair Farm 788m">
+            <div class="stamp-topo-bg" id="stamp-topo-bg" aria-hidden="true"></div>
+
+            <svg class="stamp-postmark" viewBox="0 0 180 180" aria-hidden="true">
+              <circle cx="90" cy="90" r="76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <circle cx="90" cy="90" r="56" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <text x="90" y="74" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800" letter-spacing="2">FAIR FARM</text>
+              <text x="90" y="95" text-anchor="middle" fill="currentColor" font-size="18" font-weight="800" letter-spacing="1">788 MASL</text>
+              <text x="90" y="114" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="700" letter-spacing="2">GIA LAI · SAIGON</text>
+            </svg>
+
+            <div class="stamp-field" id="stamp-field">
+              <!-- Band 1 -->
+              <button class="stamp-item slot-1" type="button" data-depth="1" data-cat="roast" data-lb-src="assets/gallery/ed-26.jpg" data-lb-cap="Cận cảnh hạt cà phê thóc phơi giàn" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:3.8deg;--pin-x:46%;">
+                  <span class="board-pin is-roast" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="pin-matte"><img src="assets/gallery/ed-26.jpg" alt="Hạt thóc phơi giàn" loading="lazy"></span>
+                </span>
+              </button>
+
+              <button class="stamp-item slot-2 s-tall" type="button" data-depth="3" data-cat="farm" data-lb-src="assets/gallery/farm-122-portrait.jpg" data-lb-cap="Tuyển hái 99% trái cà phê chín đỏ vụ 2024/25" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:-2.6deg;--pin-x:51%;">
+                  <span class="board-pin is-farm" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="stamp-perf"><img src="assets/gallery/farm-122-portrait.jpg" alt="Trái chín 99%" loading="lazy"></span>
+                </span>
+              </button>
+
+              <button class="stamp-item slot-3" type="button" data-depth="2" data-cat="farm" data-lb-src="assets/gallery/farm-247.jpg" data-lb-cap="Toàn cảnh Fair Farm Vietnam Gia Lai · 788 masl" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:3.1deg;--pin-x:49%;">
+                  <span class="board-pin is-farm" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="stamp-perf"><img src="assets/gallery/farm-247.jpg" alt="Toàn cảnh Fair Farm Gia Lai" loading="lazy"></span>
+                </span>
+              </button>
+
+              <button class="stamp-item slot-4" type="button" data-depth="2" data-cat="cafe" data-lb-src="assets/cafe-2.jpg" data-lb-cap="Bộ pha phin truyền thống trên bàn đỏ Sài Gòn" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:-3.7deg;--pin-x:52%;">
+                  <span class="board-pin is-cafe" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="pin-matte"><img src="assets/cafe-2.jpg" alt="Bộ pha phin bàn đỏ Sài Gòn" loading="lazy"></span>
+                </span>
+              </button>
+
+              <!-- Band 2 -->
+              <button class="stamp-item slot-5" type="button" data-depth="2" data-cat="farm" data-lb-src="assets/gallery/farm-187.jpg" data-lb-cap="Hoàng hôn trên cao nguyên Ia Grai 788m" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:-4.0deg;--pin-x:50%;">
+                  <span class="board-pin is-farm" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="stamp-perf"><img src="assets/gallery/farm-187.jpg" alt="Hoàng hôn Ia Grai" loading="lazy"></span>
+                </span>
+              </button>
+
+              <button class="stamp-item slot-6" type="button" data-depth="2" data-cat="cafe" data-lb-src="assets/cupping.jpg" data-lb-cap="Bàn thử nếm cupping tại Designer Coffee Hub" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:3.0deg;--pin-x:48%;">
+                  <span class="board-pin is-cafe" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="pin-matte"><img src="assets/cupping.jpg" alt="Bàn thử nếm Sài Gòn" loading="lazy"></span>
+                </span>
+              </button>
+
+              <button class="stamp-item slot-7 s-sq" type="button" data-depth="1" data-cat="roast" data-lb-src="assets/gallery/photo-liberica.jpg" data-lb-cap="Đĩa hạt Liberica 99 · 84.04 điểm (Top 8 Đông Nam Á)" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:-3.4deg;--pin-x:50%;">
+                  <span class="board-pin is-roast" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="stamp-perf"><img src="assets/gallery/photo-liberica.jpg" alt="Đĩa hạt Liberica 99" loading="lazy"></span>
+                </span>
+              </button>
+
+              <button class="stamp-item slot-8" type="button" data-depth="3" data-cat="cafe" data-lb-src="assets/cafe-1.jpg" data-lb-cap="Mặt tiền kính và bàn đỏ 125A Nguyễn Đình Chiểu" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:2.2deg;--pin-x:50%;">
+                  <span class="board-pin is-cafe" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="stamp-perf"><img src="assets/cafe-1.jpg" alt="Bàn đỏ 125A Nguyễn Đình Chiểu" loading="lazy"></span>
+                </span>
+              </button>
+
+              <!-- Band 3 -->
+              <button class="stamp-item slot-9 s-sq" type="button" data-depth="1" data-cat="roast" data-lb-src="assets/gallery/ed-14.jpg" data-lb-cap="Hạt nhân xanh sơ chế chuẩn specialty" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:3.6deg;--pin-x:47%;">
+                  <span class="board-pin is-roast" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="pin-matte"><img src="assets/gallery/ed-14.jpg" alt="Hạt nhân xanh specialty" loading="lazy"></span>
+                </span>
+              </button>
+
+              <button class="stamp-item slot-10" type="button" data-depth="2" data-cat="farm" data-lb-src="assets/farm-145.jpg" data-lb-cap="Giàn phơi nắng chiều tại Fair Farm Gia Lai" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:-2.8deg;--pin-x:52%;">
+                  <span class="board-pin is-farm" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="stamp-perf"><img src="assets/farm-145.jpg" alt="Giàn phơi nắng chiều" loading="lazy"></span>
+                </span>
+              </button>
+
+              <button class="stamp-item slot-11 s-tall" type="button" data-depth="2" data-cat="roast" data-lb-src="assets/gallery/ed-04-portrait.jpg" data-lb-cap="Hạt rang nguyên bản trên nền đỏ nhận diện" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:4.0deg;--pin-x:49%;">
+                  <span class="board-pin is-roast" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="stamp-perf"><img src="assets/gallery/ed-04-portrait.jpg" alt="Hạt rang trên nền đỏ" loading="lazy"></span>
+                </span>
+              </button>
+
+              <button class="stamp-item slot-12" type="button" data-depth="1" data-cat="farm" data-lb-src="assets/gallery/farm-262.jpg" data-lb-cap="Mầm cà phê vụ mới trên đất đỏ bazan" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:-3.3deg;--pin-x:51%;">
+                  <span class="board-pin is-farm" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="pin-matte"><img src="assets/gallery/farm-262.jpg" alt="Mầm cà phê vụ mới" loading="lazy"></span>
+                </span>
+              </button>
+
+              <button class="stamp-item slot-13" type="button" data-depth="2" data-cat="farm" data-lb-src="assets/farm-hero.jpg" data-lb-cap="Người sáng lập cùng đội ngũ nông dân Fair Farm" data-cursor-label="XEM ẢNH ↗" data-cursor-tone="red">
+                <span class="pin-card" style="--tilt:2.9deg;--pin-x:50%;">
+                  <span class="board-pin is-farm" aria-hidden="true"><span class="pin-shadow"></span><span class="pin-needle"></span><span class="pin-head"></span></span>
+                  <span class="stamp-perf"><img src="assets/farm-hero.jpg" alt="Người trồng Fair Farm" loading="lazy"></span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Secondary Mode: Opposing Vertical-Scroll Drift Film Strips -->
+          <div class="gal-rows" id="gal-rows" hidden>
+          <div class="gal-strip" id="gal-strip-1">
+            <button class="gal-tile is-wide" type="button" data-cat="farm" data-lb-src="assets/gallery/farm-247.jpg" data-lb-cap="Toàn cảnh Fair Farm Vietnam Gia Lai · 788 masl" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/gallery/farm-247.jpg" alt="Toàn cảnh Fair Farm Vietnam Gia Lai" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Fair Farm Gia Lai</strong><span>01 · FARM</span></div>
+            </button>
+            <button class="gal-tile" type="button" data-cat="farm" data-lb-src="assets/gallery/farm-122-portrait.jpg" data-lb-cap="Tuyển hái 99% trái chín vụ 2024/25" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/gallery/farm-122-portrait.jpg" alt="Trái cà phê chín đỏ" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Trái chín 99%</strong><span>02 · HARVEST</span></div>
+            </button>
+            <button class="gal-tile is-wide" type="button" data-cat="farm" data-lb-src="assets/farm-145.jpg" data-lb-cap="Giàn phơi nắng chiều Fair Farm" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/farm-145.jpg" alt="Giàn phơi nắng chiều" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Giàn phơi nắng chiều</strong><span>03 · DRYING</span></div>
+            </button>
+            <button class="gal-tile" type="button" data-cat="roast" data-lb-src="assets/gallery/ed-26.jpg" data-lb-cap="Cận cảnh hạt thóc phơi giàn" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/gallery/ed-26.jpg" alt="Hạt thóc phơi giàn" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Hạt thóc phơi giàn</strong><span>04 · PARCHMENT</span></div>
+            </button>
+            <button class="gal-tile is-wide" type="button" data-cat="farm" data-lb-src="assets/gallery/farm-187.jpg" data-lb-cap="Hoàng hôn cánh đồng điện gió Ia Grai" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/gallery/farm-187.jpg" alt="Hoàng hôn điện gió Ia Grai" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Hoàng hôn Ia Grai</strong><span>05 · 788M</span></div>
+            </button>
+            <button class="gal-tile" type="button" data-cat="farm" data-lb-src="assets/gallery/farm-262.jpg" data-lb-cap="Mầm cà phê mới tại Fair Farm Vietnam" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/gallery/farm-262.jpg" alt="Mầm cây cà phê mới" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Mầm cây vụ mới</strong><span>06 · SOIL</span></div>
+            </button>
+          </div>
+
+          <div class="gal-strip" id="gal-strip-2">
+            <button class="gal-tile" type="button" data-cat="roast" data-lb-src="assets/gallery/ed-04-portrait.jpg" data-lb-cap="Hạt rang nguyên bản trên nền đỏ nhận diện" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/gallery/ed-04-portrait.jpg" alt="Hạt rang trên nền đỏ" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Hạt rang trên nền đỏ</strong><span>07 · ROAST</span></div>
+            </button>
+            <button class="gal-tile is-wide" type="button" data-cat="farm" data-lb-src="assets/farm-hero.jpg" data-lb-cap="Đội ngũ nông dân và người sáng lập Fair Farm" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/farm-hero.jpg" alt="Đội ngũ nông dân Fair Farm" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Con người sau mùa vụ</strong><span>08 · GROWERS</span></div>
+            </button>
+            <button class="gal-tile" type="button" data-cat="cafe" data-lb-src="assets/cafe-2.jpg" data-lb-cap="Bộ pha phin và hạt rang trên bàn đỏ Sài Gòn" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/cafe-2.jpg" alt="Bộ pha phin và bàn đỏ Sài Gòn" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Pha phin bàn đỏ</strong><span>09 · PHIN</span></div>
+            </button>
+            <button class="gal-tile is-wide" type="button" data-cat="cafe" data-lb-src="assets/cafe-1.jpg" data-lb-cap="Mặt tiền kính và bàn đỏ 125A Nguyễn Đình Chiểu" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/cafe-1.jpg" alt="125A Nguyễn Đình Chiểu" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Bàn đỏ 125A NĐC</strong><span>10 · CAFÉ</span></div>
+            </button>
+            <button class="gal-tile" type="button" data-cat="roast" data-lb-src="assets/gallery/ed-14.jpg" data-lb-cap="Hạt nhân xanh sơ chế chuẩn specialty" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/gallery/ed-14.jpg" alt="Hạt nhân xanh" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Hạt nhân xanh</strong><span>11 · GREEN</span></div>
+            </button>
+            <button class="gal-tile is-wide" type="button" data-cat="cafe" data-lb-src="assets/cupping.jpg" data-lb-cap="Bàn thử nếm cupping cùng khách tại Designer Coffee Hub" data-cursor-label="PRESS ME · PHÓNG LỚN" data-cursor-tone="light">
+              <div class="gal-tile-box"><img src="assets/cupping.jpg" alt="Bàn thử nếm cupping" loading="lazy"></div>
+              <div class="gal-tile-cap"><strong>Bàn thử nếm Sài Gòn</strong><span>12 · CUPPING</span></div>
+            </button>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           CHAPTER 05 — INTERACTIVE EDITORIAL WORKSHOPS STAGE
+           (Monumental Typographic Roster + Chromatic-Wipe Giant Visual Stage)
+           ======================================================= -->
+      <section class="workshops-section" id="workshops" data-topbar="light">
+        <div class="inner">
+          <div class="grid-12 ws-head">
+            <h2 class="ws-h2" data-i18n="ws_title">Bốn buổi trải nghiệm cà&nbsp;phê</h2>
+            <p class="ws-sub" data-i18n="ws_note">
+              Dẫn dắt trực tiếp bởi người sáng lập đồng thời là nông dân trồng cà phê tại Sài Gòn và Gia Lai.
+            </p>
+          </div>
+
+          <div class="grid-12 ws-showcase" id="ws-showcase">
+            <!-- Left: Interactive Typographic Index Roster -->
+            <div class="ws-roster" role="tablist" aria-label="Danh sách 4 buổi trải nghiệm">
+              <button class="ws-row is-active" type="button" role="tab" aria-selected="true" data-ws="0" data-cursor-label="HOVER ME · ĐỔI CẢNH" data-cursor-tone="red">
+                <span class="ws-row-num">01</span>
+                <span class="ws-row-info">
+                  <strong data-i18n="ws1_name">Pha phin &amp; Văn hóa cà phê Việt</strong>
+                  <span class="ws-row-tag">DESIGNER COFFEE HUB</span>
+                </span>
+                <span class="ws-row-px" aria-hidden="true"><span></span><span></span></span>
+              </button>
+
+              <button class="ws-row" type="button" role="tab" aria-selected="false" data-ws="1" data-cursor-label="HOVER ME · ĐỔI CẢNH" data-cursor-tone="red">
+                <span class="ws-row-num">02</span>
+                <span class="ws-row-info">
+                  <strong data-i18n="ws2_name">Hành trình hương vị cà phê Việt</strong>
+                  <span class="ws-row-tag">ESPRESSO &amp; V60</span>
+                </span>
+                <span class="ws-row-px" aria-hidden="true"><span></span><span></span></span>
+              </button>
+
+              <button class="ws-row" type="button" role="tab" aria-selected="false" data-ws="2" data-cursor-label="HOVER ME · ĐỔI CẢNH" data-cursor-tone="red">
+                <span class="ws-row-num">03</span>
+                <span class="ws-row-info">
+                  <strong data-i18n="ws3_name">Từ trái chín đến tách (Cherry to Cup)</strong>
+                  <span class="ws-row-tag">NATURAL · HONEY · WASHED</span>
+                </span>
+                <span class="ws-row-px" aria-hidden="true"><span></span><span></span></span>
+              </button>
+
+              <button class="ws-row" type="button" role="tab" aria-selected="false" data-ws="3" data-cursor-label="HOVER ME · ĐỔI CẢNH" data-cursor-tone="red">
+                <span class="ws-row-num">04</span>
+                <span class="ws-row-info">
+                  <strong data-i18n="ws4_name">Thiết kế workshop theo yêu cầu</strong>
+                  <span class="ws-row-tag">PRIVATE / NHÓM</span>
+                </span>
+                <span class="ws-row-px" aria-hidden="true"><span></span><span></span></span>
+              </button>
+            </div>
+
+            <!-- Right: Giant Living Visual Stage + Chromatic Shade Wipe + Obsidian Story Dock -->
+            <div class="ws-stage" id="ws-stage">
+              <div class="ws-stage-media" id="ws-stage-media">
+                <img id="ws-stage-img" src="assets/cafe-2.jpg" alt="Bộ pha phin và hạt cà phê Designer Coffee">
+                <div class="wipe-layer" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              </div>
+
+              <div class="ws-stage-dock">
+                <div class="ws-dock-head">
+                  <span class="ws-dock-num" id="ws-dock-num">01</span>
+                  <span class="ws-dock-tag" id="ws-dock-tag">DESIGNER COFFEE HUB</span>
+                </div>
+                <h3 class="ws-dock-title" id="ws-dock-title">Pha phin &amp; Văn hóa cà phê Việt</h3>
+                <p class="ws-dock-desc" id="ws-dock-desc">
+                  Tự tay xay, định lượng và pha phin truyền thống, sau đó nếm thử sự thay đổi hương vị từ những tinh chỉnh nhỏ cùng câu chuyện văn hóa cà phê đời thường Việt Nam.
+                </p>
+                <div class="ws-dock-actions">
+                  <a class="ws-btn-primary" id="ws-dock-cta" href="https://www.facebook.com/designercoffee.lover/" target="_blank" rel="noopener" data-cursor-label="PRESS ME ↗" data-cursor-tone="light">Hỏi lịch qua Facebook</a>
+                  <a class="ws-btn-secondary" id="ws-dock-orig" href="https://designer.coffee/?dcw_workshop=phin-filter" target="_blank" rel="noopener" data-cursor-label="TRANG GỐC ↗" data-cursor-tone="light">Trang gốc ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           CHAPTER 06 — IMMERSIVE FULL-BLEED ARCHITECTURAL VISIT & MAP STAGE
+           ======================================================= -->
+      <section class="visit-section" id="visit" data-topbar="red">
+        <!-- Top Brand-Red Monumental Header + Sculptural Pixel Cluster + Location Switch -->
+        <div class="visit-banner">
+          <div class="inner">
+            <div class="grid-12 visit-banner-grid">
+              <div class="visit-head-col">
+                <div class="cta-kicker">SAIGON CAFÉ &amp; FAIR FARM VIETNAM</div>
+                <h2 class="cta-title" data-i18n="cta_title">Ghé bàn đỏ Sài Gòn, nếm một mẻ rang mới.</h2>
+              </div>
+
+              <div class="visit-controls-col">
+                <div class="visit-tabs" role="group" aria-label="Chọn bản đồ địa điểm">
+                  <button class="visit-tab" type="button" data-map="saigon" aria-pressed="true" data-cursor-label="PRESS ME · SÀI GÒN" data-cursor-tone="dark">
+                    <span class="vt-idx">01</span>
+                    <span data-i18n="map_tab_sg">Saigon Café · 125A NĐC</span>
+                  </button>
+                  <button class="visit-tab" type="button" data-map="farm" aria-pressed="false" data-cursor-label="PRESS ME · GIA LAI" data-cursor-tone="dark">
+                    <span class="vt-idx">02</span>
+                    <span data-i18n="map_tab_farm">Fair Farm · Gia Lai 788m</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edge-to-Edge Full-Bleed Live Google Map + Floating Architectural Dispatch Monolith -->
+        <div class="visit-stage" id="visit-stage">
+          <iframe
+            id="visit-map-frame"
+            title="Bản đồ Designer Coffee — 125A Nguyễn Đình Chiểu, TP. Hồ Chí Minh"
+            data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.44!2d106.6867036!3d10.7771675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f004bc96dc3%3A0x737d460b1061eb2e!2sDesigner%20Coffee%20-%20Specialty%20Vietnamese%20C%C3%A0%20Ph%C3%AA!5e0!3m2!1svi!2svn!4v1700000000000!5m2!1svi!2svn"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+
+          <!-- 4-Shade Chromatic Wipe Curtain Across Full Map on Location Switch -->
+          <div class="wipe-layer" id="visit-map-wipe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+          <!-- Floating Obsidian Architectural Monolith Card -->
+          <aside class="visit-dispatch" aria-label="Thông tin địa điểm đang xem">
+            <div class="vd-thumb">
+              <img id="visit-card-img" src="assets/cafe-1.jpg" alt="Saigon Café 125A Nguyễn Đình Chiểu">
+            </div>
+            <div class="vd-body">
+              <span class="vd-coords" id="visit-map-coords">10.7772°N · 106.6893°E</span>
+              <strong class="vd-title" id="visit-map-title">Designer Coffee — Saigon Café</strong>
+              <p class="vd-addr" id="visit-map-addr">125A Nguyễn Đình Chiểu, Xuân Hòa, TP. Hồ Chí Minh</p>
+              <div class="vd-actions">
+                <a class="vd-btn-red" id="visit-maps-link" href="https://maps.app.goo.gl/pfAYQzETkzwYez8Y6" target="_blank" rel="noopener" data-i18n="open_maps" data-cursor-label="GOOGLE MAPS ↗" data-cursor-tone="light">Mở chỉ đường ↗</a>
+                <button class="vd-btn-dark" type="button" id="visit-copy-addr" data-copy="125A Nguyễn Đình Chiểu, Xuân Hòa, TP. Hồ Chí Minh" data-i18n="copy_addr" data-cursor-label="PRESS ME · CHÉP" data-cursor-tone="light">Chép địa chỉ</button>
+                <a class="vd-btn-dark" href="https://www.facebook.com/designercoffee.lover/" target="_blank" rel="noopener" data-i18n="msg_fb" data-cursor-label="FACEBOOK ↗" data-cursor-tone="light">Nhắn Facebook</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="das-footer" data-topbar="dark">
+      <div class="inner">
+        <div class="grid-12 ft-top">
+          <div class="ft-brand-col">
+            <div class="ft-brand-lockup">
+              <img class="ft-wordmark-img" src="assets/brand-wordmark.png" alt="Designer Coffee — Design for Lover, wildly loved.">
+            </div>
+            <p class="ft-oem" data-i18n="oem_note">
+              <strong>Dịch vụ OEM &amp; Quà tặng doanh nghiệp:</strong> Phát triển dòng sản phẩm cà phê thương hiệu riêng trực tiếp từ nguồn hạt Fair Farm Vietnam. Liên hệ qua work@lopcreative.com hoặc hotline.
+            </p>
+          </div>
+
+          <div class="ft-col is-wide">
+            <span class="ft-col-head" data-i18n="ft_loc">Địa điểm đã xác minh</span>
+            <div><strong>Saigon Café:</strong> 125A Nguyễn Đình Chiểu, Xuân Hòa, TP. Hồ Chí Minh</div>
+            <a href="https://maps.app.goo.gl/pfAYQzETkzwYez8Y6" target="_blank" rel="noopener" data-i18n="open_maps_short">Mở Google Maps (Sài Gòn)</a>
+            <div style="margin-top:8px;"><strong>Fair Farm:</strong> Fair Farm Vietnam, Gao / Ia Grai, Gia Lai</div>
+            <a href="https://maps.app.goo.gl/xsbs35a1wqGwPgU7A" target="_blank" rel="noopener" data-i18n="open_maps_farm">Mở Google Maps (Gia Lai)</a>
+          </div>
+
+          <div class="ft-col is-last">
+            <span class="ft-col-head" data-i18n="ft_contact">Liên hệ chính chủ</span>
+            <div class="ft-copy-row">
+              <a href="tel:+84779950810">+84 77 995 0810</a>
+              <button class="ft-copy-chip" type="button" data-copy="+84 77 995 0810" data-i18n="copy_short">Chép số</button>
+            </div>
+            <a href="mailto:work@lopcreative.com">work@lopcreative.com</a>
+            <a href="https://www.facebook.com/designercoffee.lover/" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.instagram.com/designercoffee.lover/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+
+        <div class="grid-12 ft-bottom">
+          <p class="ft-disclaimer" data-i18n="footer_disclaimer">
+            <strong>Bản đề xuất thiết kế độc lập</strong>, chưa phải website chính thức của Designer Coffee và không tiếp nhận thanh toán hay đặt hàng trực tuyến. Font thương hiệu (Franklin), bảng màu, hình ảnh, 7 sản phẩm và 4 workshop được tổng hợp từ nguồn công khai trên designer.coffee ngày 17/12/2026; giá bán, giờ mở cửa và lịch trống cần chủ thương hiệu xác nhận trước khi phát hành.
+          </p>
+          <div class="ft-links">
+            <button type="button" id="replay-intro" data-i18n="replay_intro">Xem lại Intro mở đầu</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Specimen Dossier Drawer (<dialog>) — Prev/Next Lot Switcher + Interactive Media Toggle + Verified Roast Meter -->
+  <dialog class="specimen-dialog" id="specimen-dialog" aria-labelledby="drawer-title">
+    <div class="drawer-inner">
+      <div class="drawer-bar">
+        <div class="drawer-nav-group">
+          <button class="drawer-step-btn" type="button" id="drawer-prev" aria-label="Dòng hạt trước">←</button>
+          <span class="drawer-code" id="drawer-code">Hồ sơ 001 / 007</span>
+          <button class="drawer-step-btn" type="button" id="drawer-next" aria-label="Dòng hạt tiếp theo">→</button>
+        </div>
+        <button class="drawer-close" type="button" id="drawer-close" data-i18n="drawer_close">Đóng (Esc)</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-stage">
+          <div class="drawer-stage-frame" id="drawer-stage-frame">
+            <img id="drawer-img-main" src="assets/gallery/photo-liberica.jpg" alt="">
+            <div class="wipe-layer" id="drawer-wipe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="drawer-view-tabs" role="group" aria-label="Chuyển góc nhìn mẫu hạt">
+            <button class="drawer-view-btn" type="button" data-dview="photo" aria-pressed="true" data-i18n="dview_photo">Đĩa hạt / Mẫu</button>
+            <button class="drawer-view-btn" type="button" data-dview="poster" aria-pressed="false" data-i18n="dview_poster">Bao bì / Thông số gốc</button>
+          </div>
+        </div>
+
+        <div class="drawer-head">
+          <h3 id="drawer-title">LIBERICA 99</h3>
+          <span class="drawer-price" id="drawer-price">270.000₫</span>
+        </div>
+
+        <!-- Verified Roast Profile Meter (Lights exact verified step from SOURCES.md, never invents) -->
+        <div class="drawer-roast-meter" id="drawer-roast-meter">
+          <div class="drm-top">
+            <span class="drm-label" data-i18n="roast_label">Hồ sơ mức rang công bố</span>
+            <strong class="drm-val" id="drawer-roast-val">Light Roast</strong>
+          </div>
+          <div class="drm-bars" id="drawer-roast-bars" aria-hidden="true">
+            <span data-rstep="1">Light</span>
+            <span data-rstep="2">Light-Med</span>
+            <span data-rstep="3">Medium</span>
+            <span data-rstep="4">Med-Dark</span>
+          </div>
+        </div>
+
+        <p class="drawer-desc" id="drawer-desc"></p>
+        <dl class="drawer-specs" id="drawer-specs"></dl>
+        <div class="drawer-actions">
+          <a class="btn-ink" id="drawer-orig-link" href="https://designer.coffee/product/liberica-99/" target="_blank" rel="noopener" data-i18n="drawer_orig">Xem sản phẩm gốc trên designer.coffee</a>
+          <a class="btn-ghost" href="https://www.facebook.com/designercoffee.lover/" target="_blank" rel="noopener" data-i18n="drawer_msg">Nhắn hỏi mua qua Facebook chính chủ</a>
+        </div>
+        <p class="drawer-note" data-i18n="drawer_note">
+          Bản đề xuất độc lập không thu đơn hàng trực tiếp. Giá niêm yết trích ngày 17/12/2026, cần xác nhận lại tình trạng còn hàng với quán.
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Photo Lightbox (<dialog>) — Prev/Next Frame Navigation + Chromatic Wipe -->
+  <dialog class="lightbox-dialog" id="lightbox-dialog" aria-label="Xem ảnh phóng lớn">
+    <div class="lb-inner">
+      <div class="lb-bar">
+        <div class="lb-meta">
+          <span class="lb-count" id="lb-count">01 / 12</span>
+          <span id="lb-caption">Fair Farm Vietnam</span>
+        </div>
+        <div class="lb-controls">
+          <button class="lb-nav-btn" type="button" id="lb-prev" aria-label="Ảnh trước">←</button>
+          <button class="lb-nav-btn" type="button" id="lb-next" aria-label="Ảnh tiếp theo">→</button>
+          <button class="lb-close" type="button" id="lb-close">ESC / ĐÓNG</button>
+        </div>
+      </div>
+      <div class="lb-img-wrap" id="lb-img-wrap">
+        <img id="lb-img" src="assets/farm-253.jpg" alt="">
+        <div class="wipe-layer" id="lb-wipe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js" defer></script>
+  <script src="main.js?v=20261220d" defer></script>
+</body>
+</html>

@@ -7,10 +7,10 @@
   <meta name="description" content="Bản đề xuất thiết kế độc lập cho Designer Coffee — kiến trúc thanh dọc, chuyển cảnh mảng sắc độ linh hoạt, hệ thống khối pixel thương hiệu, 7 dòng hạt Fair Farm Gia Lai, trải nghiệm workshop tương tác và bản đồ toàn màn hình.">
   <title>Designer Coffee — Fair Farm Specialty Coffee (Bản đề xuất độc lập)</title>
   <link rel="icon" href="assets/brand-logo-red.png">
-  <link rel="stylesheet" href="styles.css?v=20261220d">
+  <link rel="stylesheet" href="styles.css?v=20261221b">
 </head>
 <body class="is-loading">
-  <script src="init.js?v=20261220d"></script>
+  <script src="init.js?v=20261221a"></script>
 
   <a class="skip-link" href="#main" data-i18n="skip">Chuyển đến nội dung chính</a>
 
@@ -217,26 +217,42 @@
         </div>
 
         <div class="hero-split">
-          <!-- Left: Chromatic-Wipe Specimen Chamber with 4 Functional Specimen Step Selectors -->
-          <div class="hero-chamber" id="hero-chamber" data-cursor-label="PRESS ME · ĐỔI MẪU" data-cursor-tone="light">
-            <button class="specimen-plate" id="hero-specimen-btn" type="button" data-open="liberica-99" data-cursor-label="PRESS ME · XEM HỒ SƠ ↗" data-cursor-tone="red">
-              <div class="specimen-plate-sheen" aria-hidden="true"></div>
-              <div class="specimen-plate-media" id="hero-specimen-media">
-                <img id="hero-spec-img" src="assets/gallery/photo-liberica.jpg" alt="Liberica 99 đạt 84.04 điểm Top 8 SEA 2025">
-                <div class="wipe-layer" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-              </div>
-              <div class="specimen-plate-cap">
-                <strong id="hero-spec-name">LIBERICA 99</strong>
-                <span id="hero-spec-meta">84.04 PTS · TOP 8 SEA</span>
-              </div>
-            </button>
+          <!-- Left: Flat 3-Band Architectural Macro Specimen Stage (Aligned 1:1 with Right Bento, Zero Fake 3D/Glare) -->
+          <div class="hero-chamber" id="hero-chamber">
+            <div class="chamber-top">
+              <button class="chamber-stage-frame" id="hero-specimen-btn" type="button" data-open="liberica-99" aria-label="Mở hồ sơ chi tiết LIBERICA 99" data-cursor-label="XEM HỒ SƠ HẠT ↗" data-cursor-tone="red">
+                <div class="chamber-stage-media" id="hero-specimen-media">
+                  <img id="hero-spec-img" src="assets/gallery/photo-liberica.jpg" alt="Đĩa hạt rang Liberica 99 đạt 84.04 điểm Top 8 Đông Nam Á 2025">
+                  <div class="wipe-layer" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                </div>
+              </button>
+            </div>
 
-            <!-- Functional 4-lot selector (1 square = 1 flagship lot) -->
-            <div class="step-selector is-chamber" id="hero-spec-steps" role="tablist" aria-label="Chọn mẫu hạt tiêu biểu">
-              <button class="step-sq is-active" type="button" role="tab" aria-selected="true" aria-label="Liberica 99" data-spec-idx="0"></button>
-              <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Drama" data-spec-idx="1"></button>
-              <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Honey Q" data-spec-idx="2"></button>
-              <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Designer Mixed" data-spec-idx="3"></button>
+            <div class="chamber-mid">
+              <span class="chamber-process" id="hero-spec-process">NATURAL WET ANAEROBIC · 788 MASL</span>
+              <span class="chamber-score" id="hero-spec-meta">84.04 PTS · TOP 8 SEA 2025</span>
+            </div>
+
+            <div class="chamber-bottom">
+              <button class="chamber-lot-cta" id="hero-spec-cta" type="button" data-open="liberica-99" data-cursor-label="MỞ HỒ SƠ ↗" data-cursor-tone="red">
+                <span class="chamber-lot-title">
+                  <strong id="hero-spec-name">LIBERICA 99</strong>
+                  <span class="chamber-lot-arrow" aria-hidden="true">↗</span>
+                </span>
+                <span class="chamber-lot-sub">
+                  <span id="hero-spec-price">270.000₫</span>
+                  <span aria-hidden="true">·</span>
+                  <span data-i18n="hero_open_spec">Xem hồ sơ hạt</span>
+                </span>
+              </button>
+
+              <!-- Architectural 4-Lot Solid Numbered Switcher (Zero Borders, Zero Floating Dots) -->
+              <div class="chamber-lot-tabs" id="hero-spec-steps" role="tablist" aria-label="Chọn mẫu hạt tiêu biểu">
+                <button class="chamber-lot-tab is-active" type="button" role="tab" aria-selected="true" aria-label="01 · Liberica 99" data-spec-idx="0">01</button>
+                <button class="chamber-lot-tab" type="button" role="tab" aria-selected="false" aria-label="02 · Drama" data-spec-idx="1">02</button>
+                <button class="chamber-lot-tab" type="button" role="tab" aria-selected="false" aria-label="03 · Honey Q" data-spec-idx="2">03</button>
+                <button class="chamber-lot-tab" type="button" role="tab" aria-selected="false" aria-label="04 · Designer Mixed" data-spec-idx="3">04</button>
+              </div>
             </div>
           </div>
 
@@ -987,6 +1003,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="main.js?v=20261220e" defer></script>
+  <script src="main.js?v=20261221a" defer></script>
 </body>
 </html>

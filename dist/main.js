@@ -218,10 +218,38 @@
   };
 
   const HERO_SPECIMENS = [
-    { id: "liberica-99", name: "LIBERICA 99", meta: "84.04 PTS · TOP 8 SEA", img: "assets/gallery/photo-liberica.jpg" },
-    { id: "drama", name: "DRAMA", meta: "83.68 PTS · 788 MASL", img: "assets/gallery/photo-drama.jpg" },
-    { id: "honey-q", name: "HONEY Q", meta: "81.7 PTS · 99% RIPE", img: "assets/gallery/photo-honeyq.jpg" },
-    { id: "designer-mixed", name: "DESIGNER MIXED", meta: "ROBUSTA · ARABICA · LIBERICA", img: "assets/gallery/photo-designermix.jpg" }
+    {
+      id: "liberica-99",
+      name: "LIBERICA 99",
+      process: "NATURAL WET ANAEROBIC · 788 MASL",
+      meta: "84.04 PTS · TOP 8 SEA 2025",
+      price: "270.000₫",
+      img: "assets/gallery/photo-liberica.jpg"
+    },
+    {
+      id: "drama",
+      name: "DRAMA",
+      process: "NATURAL WET ANAEROBIC · 788 MASL",
+      meta: "83.68 PTS · FAIR FARM",
+      price: "270.000₫",
+      img: "assets/gallery/photo-drama.jpg"
+    },
+    {
+      id: "honey-q",
+      name: "HONEY Q",
+      process: "HONEY WET ANAEROBIC · 788 MASL",
+      meta: "81.7 PTS · 99% RIPE CHERRIES",
+      price: "212.000₫",
+      img: "assets/gallery/photo-honeyq.jpg"
+    },
+    {
+      id: "designer-mixed",
+      name: "DESIGNER MIXED",
+      process: "ROBUSTA · ARABICA · LIBERICA",
+      meta: "SIGNATURE SPECIALTY BLEND",
+      price: "270.000₫",
+      img: "assets/gallery/photo-designermix.jpg"
+    }
   ];
 
   const BNAV_PREVIEWS = {
@@ -349,6 +377,7 @@
       open_top_lot: "Mở hồ sơ 01 ↗",
       hero_l1: "Design for Lover,",
       hero_l2: "wildly loved.",
+      hero_open_spec: "Xem hồ sơ hạt",
       hero_bento: "Cà phê đặc sản nguyên bản từ đất đỏ Gia Lai, thiết kế tinh giản & chân thật.",
       manifesto: "© Designer Coffee canh tác bền vững cùng nông dân tại Fair Farm Gia Lai, rang Fine Robusta và Liberica nguyên bản rồi rót từng tách tại 125A Nguyễn Đình Chiểu, TP. Hồ Chí Minh.",
       p1_t: "Tôn trọng đất và người nông dân, vượt lên tem chứng nhận",
@@ -418,6 +447,7 @@
       open_top_lot: "Open Lot 01 ↗",
       hero_l1: "Design for Lover,",
       hero_l2: "wildly loved.",
+      hero_open_spec: "Open lot dossier",
       hero_bento: "Origin-roasted specialty coffee from Gia Lai basalt soil, crafted simply and honestly.",
       manifesto: "© Designer Coffee farms sustainably alongside growers at Fair Farm Gia Lai, roasting Fine Robusta and Liberica at origin and pouring every cup at 125A Nguyễn Đình Chiểu, Ho Chi Minh City.",
       p1_t: "Respecting soil and growers beyond third-party stickers",
@@ -809,16 +839,18 @@
   });
 
   // =========================================================
-  // 5. HERO LEFT CHAMBER (3D SPECIMEN TILT + WIPES) & RIGHT PHOTO STAGE
+  // 5. HERO LEFT ARCHITECTURAL MACRO STAGE & RIGHT PHOTO STAGE
   // =========================================================
-  const heroChamber = document.getElementById("hero-chamber");
   const heroSpecBtn = document.getElementById("hero-specimen-btn");
+  const heroSpecCta = document.getElementById("hero-spec-cta");
   const heroSpecMedia = document.getElementById("hero-specimen-media");
   const heroSpecWipe = heroSpecMedia?.querySelector(".wipe-layer");
   const heroSpecImg = document.getElementById("hero-spec-img");
   const heroSpecName = document.getElementById("hero-spec-name");
+  const heroSpecProcess = document.getElementById("hero-spec-process");
   const heroSpecMeta = document.getElementById("hero-spec-meta");
-  const heroSpecSteps = Array.from(document.querySelectorAll("#hero-spec-steps .step-sq"));
+  const heroSpecPrice = document.getElementById("hero-spec-price");
+  const heroSpecSteps = Array.from(document.querySelectorAll("#hero-spec-steps .chamber-lot-tab"));
   let heroSpecIdx = 0;
   let heroSpecTimer = null;
 
@@ -841,8 +873,11 @@
       heroSpecImg.src = item.img;
       heroSpecImg.alt = item.name;
       if (heroSpecName) heroSpecName.textContent = item.name;
+      if (heroSpecProcess) heroSpecProcess.textContent = item.process;
       if (heroSpecMeta) heroSpecMeta.textContent = item.meta;
+      if (heroSpecPrice) heroSpecPrice.textContent = item.price;
       if (heroSpecBtn) heroSpecBtn.dataset.open = item.id;
+      if (heroSpecCta) heroSpecCta.dataset.open = item.id;
     }, forcedDir, 0.92);
   }
 
@@ -854,12 +889,6 @@
       cycleHeroSpecimen(idx, idx > heroSpecIdx ? "right" : "left");
       syncHeroLoops();
     });
-  });
-
-  heroChamber?.addEventListener("click", (e) => {
-    if (e.target.closest("#hero-specimen-btn") || e.target.closest("#hero-spec-steps")) return;
-    cycleHeroSpecimen(heroSpecIdx + 1);
-    syncHeroLoops();
   });
 
   const bentoFrame = document.getElementById("bento-reel-frame");
@@ -1581,33 +1610,6 @@
               lenisInstance.scrollTo(target, { offset: -58 });
             }
           });
-        });
-      }
-
-      // 3D Physical Specimen Tilt + Specular Light Sheen on Hero Flagship Card
-      if (desktopFine && heroSpecBtn) {
-        gsap.set(heroSpecBtn, { transformPerspective: 960 });
-        const rotX = gsap.quickTo(heroSpecBtn, "rotationX", { duration: 0.36, ease: "power3.out" });
-        const rotY = gsap.quickTo(heroSpecBtn, "rotationY", { duration: 0.36, ease: "power3.out" });
-        const pressS = gsap.quickTo(heroSpecBtn, "scale", { duration: 0.16, ease: "power2.out" });
-
-        heroSpecBtn.addEventListener("pointermove", (e) => {
-          const r = heroSpecBtn.getBoundingClientRect();
-          if (!r.width || !r.height) return;
-          const nx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-          const ny = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-          rotY((nx - 0.5) * 9);
-          rotX((0.5 - ny) * 9);
-          heroSpecBtn.style.setProperty("--sx", `${(nx * 100).toFixed(1)}%`);
-          heroSpecBtn.style.setProperty("--sy", `${(ny * 100).toFixed(1)}%`);
-        }, { passive: true });
-
-        heroSpecBtn.addEventListener("pointerdown", () => pressS(0.975));
-        heroSpecBtn.addEventListener("pointerup", () => pressS(1));
-        heroSpecBtn.addEventListener("pointerleave", () => {
-          rotX(0);
-          rotY(0);
-          pressS(1);
         });
       }
 

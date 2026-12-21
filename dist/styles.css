@@ -98,7 +98,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 2px solid var(--color-apricot); outline-offset: 3px; }
 
 /* Instant Apple-style pointer-down tactile feedback (single motion owner per element) */
-button:not(.specimen-plate):not(.stamp-item):active,
+button:not(.chamber-stage-frame):not(.stamp-item):active,
 .ws-btn-primary:active,
 .ws-btn-secondary:active,
 .vd-btn-red:active,
@@ -180,6 +180,7 @@ button:not(.specimen-plate):not(.stamp-item):active,
 }
 .grid-12 > *,
 .hero-split > *,
+.chamber-bottom > *,
 .bento-bottom > * {
   min-width: 0;
 }
@@ -193,13 +194,6 @@ button:not(.specimen-plate):not(.stamp-item):active,
   align-items: center;
   gap: 6px;
 }
-.step-selector.is-chamber {
-  position: absolute;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
-}
 .step-sq {
   width: 12px;
   height: 12px;
@@ -209,10 +203,6 @@ button:not(.specimen-plate):not(.stamp-item):active,
 .step-sq:hover {
   background: rgba(244, 239, 230, 0.72);
   transform: scale(1.15);
-}
-.step-selector.is-chamber .step-sq.is-active {
-  background: var(--color-cream);
-  transform: scale(1.2);
 }
 .step-selector.is-reel .step-sq {
   width: 14px;
@@ -972,81 +962,153 @@ body.menu-open .menu-bars span:nth-child(3) { transform: translateY(-5.5px) rota
   letter-spacing: 0.06em;
 }
 
-/* Lower Split Stage */
+/* Lower Split Stage — 1:1 Architectural 3-Band Symmetry (Left Roasted Espresso | Right Pure Obsidian) */
 .hero-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .hero-chamber {
-  position: relative;
-  min-height: clamp(360px, 37vw, 480px);
-  background: radial-gradient(circle at 50% 42%, #681216 0%, var(--color-brand-deep) 74%);
+  background: var(--color-paper);
+  color: var(--color-cream);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(28px, 3vw, 42px) clamp(24px, 3vw, 42px) clamp(48px, 4.4vw, 60px);
-  overflow: hidden;
-  perspective: 960px;
+  flex-direction: column;
 }
 
-.specimen-plate {
-  position: relative;
-  width: min(336px, 84%);
-  background: var(--color-cream);
-  color: var(--color-ink);
-  padding: 0;
-  box-shadow: 0 28px 64px rgba(10, 10, 10, 0.36);
+.chamber-top {
+  padding: clamp(18px, 2vw, 24px) clamp(20px, 2.4vw, 28px);
+}
+
+.chamber-stage-frame {
+  display: block;
+  width: 100%;
   text-align: left;
-  z-index: 3;
-  transform-style: preserve-3d;
-  will-change: transform;
 }
 
-.specimen-plate-sheen {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    240px circle at var(--sx, 50%) var(--sy, 50%),
-    rgba(255, 255, 255, 0.28),
-    transparent 70%
-  );
-  transition: opacity 240ms ease;
-}
-.specimen-plate:hover .specimen-plate-sheen { opacity: 1; }
-
-.specimen-plate-media {
+.chamber-stage-media {
   position: relative;
-  aspect-ratio: 1 / 1;
+  width: 100%;
+  aspect-ratio: 16 / 9.2;
   overflow: hidden;
-  background: var(--color-brand);
+  background: var(--color-brand-deep);
 }
-.specimen-plate-media img {
+
+.chamber-stage-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 700ms var(--ease-out-quint);
+  object-position: center 50%;
+  transition: transform 760ms var(--ease-out-quint);
 }
-.specimen-plate:hover .specimen-plate-media img { transform: scale(1.03); }
+.chamber-stage-frame:hover .chamber-stage-media img,
+.chamber-stage-frame:focus-visible .chamber-stage-media img {
+  transform: scale(1.035);
+}
 
-.specimen-plate-cap {
+.chamber-mid {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  padding: 13px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 46px;
+  gap: 10px 16px;
+  padding: 12px clamp(20px, 2.4vw, 30px);
+  background: #1e1a16;
   font-family: var(--font-mono);
   font-size: 11.5px;
-  background: var(--color-cream);
 }
-.specimen-plate-cap strong {
+
+.chamber-process {
+  color: var(--color-fog);
+}
+
+.chamber-score {
+  color: var(--color-apricot);
+  font-weight: 700;
+}
+
+.chamber-bottom {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px;
+  padding: clamp(18px, 2.2vw, 26px) clamp(20px, 2.4vw, 28px);
+}
+
+.chamber-lot-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+}
+
+.chamber-lot-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: clamp(1.45rem, 2.25vw, 2.05rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  line-height: 1.05;
+  letter-spacing: -0.032em;
+  color: var(--color-cream);
+}
+
+.chamber-lot-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--color-apricot);
+  transition: transform 260ms var(--ease-out-quint), color 200ms ease;
+}
+.chamber-lot-cta:hover .chamber-lot-arrow,
+.chamber-lot-cta:focus-visible .chamber-lot-arrow {
+  transform: translate(3px, -3px);
+  color: var(--color-cream);
+}
+
+.chamber-lot-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-fog);
+}
+#hero-spec-price {
+  color: var(--color-cream);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.chamber-lot-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chamber-lot-tab {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e1a16;
+  color: var(--color-fog);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.chamber-lot-tab:hover {
+  background: var(--color-brand);
+  color: var(--color-cream);
+}
+.chamber-lot-tab.is-active {
+  background: var(--color-cream);
+  color: var(--color-ink);
 }
 
 /* Right Half: Full-Width Pure Photography Stage (Zero 01/06 notes!) */
@@ -1055,7 +1117,6 @@ body.menu-open .menu-bars span:nth-child(3) { transform: translateY(-5.5px) rota
   color: var(--color-cream);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 }
 
 .bento-top {
@@ -1089,8 +1150,9 @@ body.menu-open .menu-bars span:nth-child(3) { transform: translateY(-5.5px) rota
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  min-height: 46px;
   gap: 12px 16px;
-  padding: 14px clamp(20px, 2.4vw, 30px);
+  padding: 12px clamp(20px, 2.4vw, 30px);
   background: var(--color-ink-2);
 }
 
@@ -1109,6 +1171,7 @@ body.menu-open .menu-bars span:nth-child(3) { transform: translateY(-5.5px) rota
 }
 
 .bento-bottom {
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
@@ -2750,9 +2813,8 @@ body.menu-open .menu-bars span:nth-child(3) { transform: translateY(-5.5px) rota
 @media (max-width: 680px) {
   .tb-hide-sm { display: none; }
   .tb-brand-mobile { display: inline; }
-  .specimen-plate { width: 100%; max-width: 340px; }
   .hero-monument { padding-inline: 18px; }
-  .hero-chamber { padding: 26px 18px 54px; min-height: 0; }
+  .chamber-top, .chamber-mid, .chamber-bottom,
   .bento-top, .bento-mid, .bento-bottom { padding-inline: 18px; }
   .inner { padding-inline: 18px; }
   .gal-strip { padding-inline: 18px; }

@@ -7,7 +7,7 @@
   <meta name="description" content="Bản đề xuất thiết kế độc lập cho Designer Coffee — kiến trúc thanh dọc, chuyển cảnh mảng sắc độ linh hoạt, hệ thống khối pixel thương hiệu, 7 dòng hạt Fair Farm Gia Lai, trải nghiệm workshop tương tác và bản đồ toàn màn hình.">
   <title>Designer Coffee — Fair Farm Specialty Coffee (Bản đề xuất độc lập)</title>
   <link rel="icon" href="assets/brand-logo-red.png">
-  <link rel="stylesheet" href="styles.css?v=20261221b">
+  <link rel="stylesheet" href="styles.css?v=20261221d">
 </head>
 <body class="is-loading">
   <script src="init.js?v=20261221a"></script>
@@ -220,12 +220,20 @@
           <!-- Left: Flat 3-Band Architectural Macro Specimen Stage (Aligned 1:1 with Right Bento, Zero Fake 3D/Glare) -->
           <div class="hero-chamber" id="hero-chamber">
             <div class="chamber-top">
-              <button class="chamber-stage-frame" id="hero-specimen-btn" type="button" data-open="liberica-99" aria-label="Mở hồ sơ chi tiết LIBERICA 99" data-cursor-label="XEM HỒ SƠ HẠT ↗" data-cursor-tone="red">
-                <div class="chamber-stage-media" id="hero-specimen-media">
-                  <img id="hero-spec-img" src="assets/gallery/photo-liberica.jpg" alt="Đĩa hạt rang Liberica 99 đạt 84.04 điểm Top 8 Đông Nam Á 2025">
-                  <div class="wipe-layer" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-                </div>
-              </button>
+              <div class="chamber-stage-wrap" id="hero-chamber-wrap">
+                <button class="chamber-stage-frame" id="hero-specimen-btn" type="button" data-open="liberica-99" aria-label="Mở hồ sơ chi tiết LIBERICA 99" data-cursor-label="XEM HỒ SƠ HẠT ↗" data-cursor-tone="red">
+                  <div class="chamber-stage-media" id="hero-specimen-media">
+                    <img id="hero-spec-img" src="assets/gallery/photo-liberica.jpg" alt="Đĩa hạt rang Liberica 99 đạt 84.04 điểm Top 8 Đông Nam Á 2025">
+                    <div class="wipe-layer" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  </div>
+                </button>
+                <button class="stage-edge-nav is-prev" id="hero-spec-prev" type="button" aria-label="Mẫu hạt trước">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H6M11.5 6.5L6 12l5.5 5.5"/></svg>
+                </button>
+                <button class="stage-edge-nav is-next" id="hero-spec-next" type="button" aria-label="Mẫu hạt tiếp theo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h13M12.5 6.5L18 12l-5.5 5.5"/></svg>
+                </button>
+              </div>
             </div>
 
             <div class="chamber-mid">
@@ -245,14 +253,6 @@
                   <span data-i18n="hero_open_spec">Xem hồ sơ hạt</span>
                 </span>
               </button>
-
-              <!-- Architectural 4-Lot Solid Numbered Switcher (Zero Borders, Zero Floating Dots) -->
-              <div class="chamber-lot-tabs" id="hero-spec-steps" role="tablist" aria-label="Chọn mẫu hạt tiêu biểu">
-                <button class="chamber-lot-tab is-active" type="button" role="tab" aria-selected="true" aria-label="01 · Liberica 99" data-spec-idx="0">01</button>
-                <button class="chamber-lot-tab" type="button" role="tab" aria-selected="false" aria-label="02 · Drama" data-spec-idx="1">02</button>
-                <button class="chamber-lot-tab" type="button" role="tab" aria-selected="false" aria-label="03 · Honey Q" data-spec-idx="2">03</button>
-                <button class="chamber-lot-tab" type="button" role="tab" aria-selected="false" aria-label="04 · Designer Mixed" data-spec-idx="3">04</button>
-              </div>
             </div>
           </div>
 
@@ -267,6 +267,12 @@
                 <img src="assets/cafe-1.jpg" alt="Không gian quán 125A Nguyễn Đình Chiểu">
                 <img src="assets/gallery/ed-26.jpg" alt="Hạt cà phê thóc phơi giàn">
                 <div class="wipe-layer" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <button class="stage-edge-nav is-prev" id="bento-prev" type="button" aria-label="Ảnh trước">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H6M11.5 6.5L6 12l5.5 5.5"/></svg>
+                </button>
+                <button class="stage-edge-nav is-next" id="bento-next" type="button" aria-label="Ảnh tiếp theo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h13M12.5 6.5L18 12l-5.5 5.5"/></svg>
+                </button>
               </div>
             </div>
 
@@ -281,15 +287,6 @@
               <p class="bento-statement" data-i18n="hero_bento">
                 Cà phê đặc sản nguyên bản từ đất đỏ Gia Lai, thiết kế tinh giản &amp; chân thật.
               </p>
-              <!-- Functional 6-frame step switcher (1 square = 1 reel frame, zero text clutter) -->
-              <div class="step-selector is-reel" id="bento-reel-steps" role="tablist" aria-label="Chọn khung ảnh nông trại và quán">
-                <button class="step-sq is-active" type="button" role="tab" aria-selected="true" aria-label="Khung ảnh 1" data-reel-idx="0"></button>
-                <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Khung ảnh 2" data-reel-idx="1"></button>
-                <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Khung ảnh 3" data-reel-idx="2"></button>
-                <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Khung ảnh 4" data-reel-idx="3"></button>
-                <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Khung ảnh 5" data-reel-idx="4"></button>
-                <button class="step-sq" type="button" role="tab" aria-selected="false" aria-label="Khung ảnh 6" data-reel-idx="5"></button>
-              </div>
             </div>
           </div>
         </div>
@@ -1003,6 +1000,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="main.js?v=20261221a" defer></script>
+  <script src="main.js?v=20261221c" defer></script>
 </body>
 </html>

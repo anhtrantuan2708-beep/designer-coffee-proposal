@@ -840,7 +840,10 @@
 
   // =========================================================
   // 5. HERO LEFT ARCHITECTURAL MACRO STAGE & RIGHT PHOTO STAGE
+  //    Hover-revealed left/right edge buttons for fast switching
   // =========================================================
+  const FAST_MANUAL_WIPE = 0.54;
+  const heroChamberWrap = document.getElementById("hero-chamber-wrap");
   const heroSpecBtn = document.getElementById("hero-specimen-btn");
   const heroSpecCta = document.getElementById("hero-spec-cta");
   const heroSpecMedia = document.getElementById("hero-specimen-media");
@@ -850,24 +853,17 @@
   const heroSpecProcess = document.getElementById("hero-spec-process");
   const heroSpecMeta = document.getElementById("hero-spec-meta");
   const heroSpecPrice = document.getElementById("hero-spec-price");
-  const heroSpecSteps = Array.from(document.querySelectorAll("#hero-spec-steps .chamber-lot-tab"));
+  const heroSpecPrev = document.getElementById("hero-spec-prev");
+  const heroSpecNext = document.getElementById("hero-spec-next");
   let heroSpecIdx = 0;
   let heroSpecTimer = null;
+  let heroStageHovered = false;
 
-  function syncHeroSpecSteps(activeIdx) {
-    heroSpecSteps.forEach((btn, i) => {
-      const on = i === activeIdx;
-      btn.classList.toggle("is-active", on);
-      btn.setAttribute("aria-selected", String(on));
-    });
-  }
-
-  function cycleHeroSpecimen(nextIndex, forcedDir) {
+  function cycleHeroSpecimen(nextIndex, forcedDir, speedScale) {
     if (!heroSpecImg) return;
     const targetIdx = (nextIndex + HERO_SPECIMENS.length) % HERO_SPECIMENS.length;
     if (targetIdx === heroSpecIdx && forcedDir !== "force") return;
     heroSpecIdx = targetIdx;
-    syncHeroSpecSteps(heroSpecIdx);
     const item = HERO_SPECIMENS[heroSpecIdx];
     runShadeWipe(heroSpecWipe, () => {
       heroSpecImg.src = item.img;
@@ -876,60 +872,79 @@
       if (heroSpecProcess) heroSpecProcess.textContent = item.process;
       if (heroSpecMeta) heroSpecMeta.textContent = item.meta;
       if (heroSpecPrice) heroSpecPrice.textContent = item.price;
-      if (heroSpecBtn) heroSpecBtn.dataset.open = item.id;
+      if (heroSpecBtn) {
+        heroSpecBtn.dataset.open = item.id;
+        heroSpecBtn.setAttribute("aria-label", `Mở hồ sơ chi tiết ${item.name}`);
+      }
       if (heroSpecCta) heroSpecCta.dataset.open = item.id;
-    }, forcedDir, 0.92);
+    }, forcedDir, speedScale || 0.92);
   }
 
-  heroSpecSteps.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const idx = Number(btn.dataset.specIdx || 0);
-      if (idx === heroSpecIdx) return;
-      cycleHeroSpecimen(idx, idx > heroSpecIdx ? "right" : "left");
-      syncHeroLoops();
-    });
+  heroSpecPrev?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    cycleHeroSpecimen(heroSpecIdx - 1, "right", FAST_MANUAL_WIPE);
+    syncHeroLoops();
+  });
+
+  heroSpecNext?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    cycleHeroSpecimen(heroSpecIdx + 1, "left", FAST_MANUAL_WIPE);
+    syncHeroLoops();
+  });
+
+  heroChamberWrap?.addEventListener("mouseenter", () => {
+    heroStageHovered = true;
+    clearInterval(heroSpecTimer);
+  });
+  heroChamberWrap?.addEventListener("mouseleave", () => {
+    heroStageHovered = false;
+    syncHeroLoops();
   });
 
   const bentoFrame = document.getElementById("bento-reel-frame");
   const bentoWipe = bentoFrame?.querySelector(".wipe-layer");
   const bentoImgs = bentoFrame ? Array.from(bentoFrame.querySelectorAll("img")) : [];
-  const bentoStepBtns = Array.from(document.querySelectorAll("#bento-reel-steps .step-sq"));
+  const bentoPrev = document.getElementById("bento-prev");
+  const bentoNext = document.getElementById("bento-next");
   let bentoIdx = 0;
   let bentoTimer = null;
+  let bentoStageHovered = false;
   let heroInView = true;
 
-  function syncBentoSteps(activeIdx) {
-    bentoStepBtns.forEach((btn, i) => {
-      const on = i === activeIdx;
-      btn.classList.toggle("is-active", on);
-      btn.setAttribute("aria-selected", String(on));
-    });
-  }
-
-  function showBentoSlide(nextIndex, forcedDir) {
+  function showBentoSlide(nextIndex, forcedDir, speedScale) {
     if (!bentoImgs.length) return;
     const targetIdx = (nextIndex + bentoImgs.length) % bentoImgs.length;
     if (targetIdx === bentoIdx) return;
     const dir = forcedDir || WIPE_DIRS[(globalWipeDirIdx++) % WIPE_DIRS.length];
     bentoIdx = targetIdx;
-    syncBentoSteps(bentoIdx);
     runShadeWipe(bentoWipe, () => {
       bentoImgs.forEach((img, idx) => img.classList.toggle("is-active", idx === bentoIdx));
-    }, dir, 0.92);
+    }, dir, speedScale || 0.92);
   }
 
-  bentoStepBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.reelIdx || 0);
-      if (idx === bentoIdx) return;
-      showBentoSlide(idx, idx > bentoIdx ? "left" : "right");
-      syncHeroLoops();
-    });
+  bentoPrev?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    showBentoSlide(bentoIdx - 1, "right", FAST_MANUAL_WIPE);
+    syncHeroLoops();
+  });
+
+  bentoNext?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    showBentoSlide(bentoIdx + 1, "left", FAST_MANUAL_WIPE);
+    syncHeroLoops();
   });
 
   bentoFrame?.addEventListener("click", () => {
-    showBentoSlide(bentoIdx + 1);
+    showBentoSlide(bentoIdx + 1, "left", FAST_MANUAL_WIPE);
+    syncHeroLoops();
+  });
+
+  bentoFrame?.addEventListener("mouseenter", () => {
+    bentoStageHovered = true;
+    clearInterval(bentoTimer);
+  });
+  bentoFrame?.addEventListener("mouseleave", () => {
+    bentoStageHovered = false;
     syncHeroLoops();
   });
 
@@ -937,8 +952,12 @@
     clearInterval(bentoTimer);
     clearInterval(heroSpecTimer);
     if (prefersReduced() || !heroInView || document.visibilityState !== "visible") return;
-    bentoTimer = setInterval(() => showBentoSlide(bentoIdx + 1), 4600);
-    heroSpecTimer = setInterval(() => cycleHeroSpecimen(heroSpecIdx + 1), 6200);
+    if (!bentoStageHovered) {
+      bentoTimer = setInterval(() => showBentoSlide(bentoIdx + 1), 4600);
+    }
+    if (!heroStageHovered) {
+      heroSpecTimer = setInterval(() => cycleHeroSpecimen(heroSpecIdx + 1), 6200);
+    }
   }
 
   // =========================================================
@@ -1500,6 +1519,10 @@
     });
     renderWorkshopContent(activeWsIdx);
     renderBnavPreview(activeBnavHref);
+    if (heroSpecPrev) heroSpecPrev.setAttribute("aria-label", lang === "en" ? "Previous coffee lot" : "Mẫu hạt trước");
+    if (heroSpecNext) heroSpecNext.setAttribute("aria-label", lang === "en" ? "Next coffee lot" : "Mẫu hạt tiếp theo");
+    if (bentoPrev) bentoPrev.setAttribute("aria-label", lang === "en" ? "Previous photo" : "Ảnh trước");
+    if (bentoNext) bentoNext.setAttribute("aria-label", lang === "en" ? "Next photo" : "Ảnh tiếp theo");
     if (dialog?.open) renderDrawerContent(activeDrawerKey, activeDrawerView);
   }
   langBtns.forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
@@ -1662,7 +1685,7 @@
           moveY(e.clientY + 18);
 
           const el = document.elementFromPoint(e.clientX, e.clientY);
-          if (!el || el.tagName === "IFRAME") {
+          if (!el || el.tagName === "IFRAME" || el.closest(".stage-edge-nav")) {
             cursorUi.classList.remove("is-visible");
             return;
           }
